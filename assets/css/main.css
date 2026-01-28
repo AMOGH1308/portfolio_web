@@ -14,29 +14,41 @@
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Quicksand",  sans-serif;
-  --nav-font: "Poppins",  sans-serif;
+  --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Quicksand", sans-serif;
+  --nav-font: "Poppins", sans-serif;
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-:root { 
-  --background-color: #05071e; /* Background color for the entire website, including individual sections */
-  --default-color: #e8e7f7; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #ffffff; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #524dd3; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #131428; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+:root {
+  --background-color: #05071e;
+  /* Background color for the entire website, including individual sections */
+  --default-color: #e8e7f7;
+  /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #ffffff;
+  /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #524dd3;
+  /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #131428;
+  /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #ffffff;
+  /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: #c8c6e3;  /* The default color of the main navmenu links */
-  --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #03051f; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #1f2240; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #c8c6e3; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #ffffff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #c8c6e3;
+  /* The default color of the main navmenu links */
+  --nav-hover-color: #ffffff;
+  /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #03051f;
+  /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #1f2240;
+  /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #c8c6e3;
+  /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #ffffff;
+  /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
@@ -139,6 +151,35 @@ h6 {
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* Typing Cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background-color: var(--accent-color);
+  margin-left: 5px;
+  vertical-align: middle;
+  animation: blink 0.7s infinite step-start;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reveal on Scroll */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /*--------------------------------------------------------------
@@ -535,8 +576,11 @@ h6 {
 }
 
 .footer .social-links a:hover {
-  color: var(--accent-color);
+  color: var(--contrast-color);
+  background: var(--accent-color);
   border-color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--accent-color), transparent 60%);
 }
 
 .footer h4 {
@@ -815,6 +859,32 @@ section,
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1.5rem;
+  min-height: 2.4em;
+  /* Reserve space for 2 lines */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #ffffff;
+  /* Force white color for visibility */
+}
+
+.hero .hero-content h1 .typing-cursor {
+  color: #ffffff;
+  display: inline-block;
+  opacity: 1;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1013,9 +1083,11 @@ section,
 .about .content .subtitle {
   color: var(--accent-color);
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: 2.5rem;
+  /* Significantly increased size */
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
 }
 
 .about .content h2 {
@@ -1025,27 +1097,49 @@ section,
 }
 
 .about .content p {
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
   margin-bottom: 2rem;
+  font-size: 1.15rem;
+  /* Increased size */
+  line-height: 1.8;
 }
 
+/* About Features List */
 .about .content .features-list {
   list-style: none;
   padding: 0;
-  margin-bottom: 2.5rem;
+  margin: 30px 0;
 }
 
 .about .content .features-list li {
   display: flex;
-  align-items: center;
-  padding-bottom: 1rem;
-  font-weight: 500;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--surface-color);
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.about .content .features-list li:hover {
+  transform: translateY(-5px);
+  background: color-mix(in srgb, var(--surface-color), white 5%);
+  box-shadow: 0 10px 30px rgba(82, 77, 211, 0.2);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .about .content .features-list li i {
-  font-size: 1.25rem;
+  font-size: 24px;
   color: var(--accent-color);
-  margin-right: 0.75rem;
+  margin-right: 15px;
+  line-height: 0;
+}
+
+.about .content .features-list li span {
+  font-size: 16px;
+  color: var(--default-color);
+  font-weight: 500;
 }
 
 .about .content .btn-primary {
@@ -1422,6 +1516,49 @@ section,
   box-shadow: 0 8px 30px color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
+/* Portfolio Horizontal Scroll */
+/* Clean Horizontal Scroll Layout */
+.portfolio-scroll-wrapper {
+  overflow-x: auto;
+  padding: 20px 0 40px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) var(--surface-color);
+}
+
+.portfolio-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.portfolio-scroll-wrapper::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--surface-color), transparent 80%);
+  border-radius: 10px;
+}
+
+.portfolio-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+}
+
+.project-track {
+  display: flex;
+  gap: 30px;
+  flex-wrap: nowrap;
+  /* Enforce single line */
+  padding: 0 15px;
+  /* Side padding */
+}
+
+.project-card {
+  flex: 0 0 auto;
+  /* Don't shrink */
+  width: 380px;
+  /* Fixed width */
+  max-width: 85vw;
+  /* Responsive constraint */
+  transition: opacity 0.3s ease, transform 0.3s ease, display 0.3s ease allow-discrete;
+}
+
 .portfolio .portfolio-wrapper {
   background-color: var(--surface-color);
   border-radius: 20px;
@@ -1573,6 +1710,18 @@ section,
   background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
   color: var(--accent-color);
   border-color: color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+/* Experience Section Styles */
+.portfolio-wrapper .portfolio-actions .period {
+  background-color: var(--surface-color);
+  color: var(--default-color);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: inline-block;
 }
 
 .portfolio .portfolio-cta {
@@ -4206,9 +4355,100 @@ section,
   }
 }
 
-/*--------------------------------------------------------------
-# Starter Section Section
---------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
+/* Skills List Styles */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
+
+.skills-list li {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--default-color);
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.skills-list li::before {
+  content: "•";
+  color: var(--heading-color);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  font-size: 1.2em;
+}
+
+.skills-list li strong {
+  color: var(--heading-color);
+  font-weight: 700;
+  margin-right: 8px;
+}/* Skills Card Layout */
+.skills .skills-cards-container {
+  justify-content: center;
+}
+
+.skills .title-underline {
+  width: 60px;
+  height: 4px;
+  background-color: var(--accent-color);
+  margin: -10px auto 40px;
+  border-radius: 2px;
+}
+
+.skills .skill-card {
+  background-color: color-mix(in srgb, var(--surface-color), black 20%);
+  border-radius: 12px;
+  padding: 30px;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  transition: transform 0.3s ease, box-shadow 0.3s easebox-shadow;
+}
+
+.skills .skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-color: var(--accent-color);
+}
+
+.skills .skill-card h3 {
+  color: var(--accent-color);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.skills .skill-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skills .skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: color-mix(in srgb, var(--surface-color), transparent 50%);
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 95%);
+  transition: background-color 0.2s;
+}
+
+.skills .skill-item:hover {
+  background-color: color-mix(in srgb, var(--surface-color), white 5%);
+}
+
+.skills .skill-name {
+  font-weight: 600;
+  color: var(--heading-color);
+  font-size: 0.95rem;
+}
+
+.skills .skill-percent {
+  font-weight: 700;
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}
+
